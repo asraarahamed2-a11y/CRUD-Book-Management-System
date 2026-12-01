@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book List</title>
+</head>
+<body>
+    <h1>Book List</h1>
+
+    <a href="{% url 'add_book' %}">Add Book</a>
+
+    <h2>Available Books</h2>
+
+    {% for book in books %}
+        <p>
+            {{ book.title }} - ₹{{ book.price }}
+            <a href="{% url 'update_book' book.id %}">Edit</a>
+            <a href="{% url 'delete_book' book.id %}">Delete</a>
+        </p>
+    {% empty %}
+        <p>No books added yet.</p>
+    {% endfor %}
+
+</body>
+</html>
